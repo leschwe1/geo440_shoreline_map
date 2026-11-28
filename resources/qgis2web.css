@@ -426,29 +426,53 @@ td video {
 }
 
 /* ==========================
-   CUSTOM POPUP STYLING
+   CUSTOM POPUPS
    ========================== */
 
-.leaflet-popup-content-wrapper {
-    background: #fcba03;
-    border-radius: 12px;
-    padding: 0;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+/* Main popup container */
+.ol-popup {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18) !important;
+    border: none !important;
+    min-width: 280px;
 }
 
-.leaflet-popup-content {
-    margin: 12px;
+/* Popup content */
+#popup-content {
     font-family: Arial, sans-serif;
     font-size: 14px;
+    color: #333333;
 }
 
-.leaflet-popup-content img {
+/* Popup image */
+#popup-content img {
     width: 100%;
-    max-width: 300px;
+    max-width: 320px;
     height: auto;
+    display: block;
     border-radius: 8px;
+    margin-top: 8px;
 }
 
-body {
-    background-color: #fcba03 !important;
+/* Popup table */
+#popup-content table {
+    border-collapse: collapse;
+    width: 100%;
 }
+
+#popup-content th,
+#popup-content td {
+    padding: 6px;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Close button */
+.ol-popup-closer {
+    color: #555555 !important;
+    text-decoration: none;
+    font-size: 20px;
+}
+
