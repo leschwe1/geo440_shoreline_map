@@ -429,50 +429,114 @@ td video {
    CUSTOM POPUPS
    ========================== */
 
-/* Main popup container */
+/* ==========================================
+   SHORELINE MAP - PHOTO POPUP DESIGN
+   ========================================== */
+
+/* Main popup card */
 .ol-popup {
     background: #ffffff !important;
-    border-radius: 12px !important;
-    padding: 15px !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.18) !important;
     border: none !important;
-    min-width: 280px;
+    border-radius: 14px !important;
+    padding: 12px !important;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.18) !important;
+
+    /* Responsive sizing */
+    width: min(380px, calc(100vw - 40px));
+    min-width: 0 !important;
+    box-sizing: border-box;
 }
 
-/* Popup content */
-#popup-content {
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    color: #333333;
+/* Remove default list formatting */
+#popup-content ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-/* Popup image */
-#popup-content img {
-    width: 100%;
-    max-width: 320px;
-    height: auto;
-    display: block;
-    border-radius: 8px;
-    margin-top: 8px;
+/* Hide layer name ("photos") */
+#popup-content ul > li > a {
+    display: none !important;
 }
 
-/* Popup table */
+/* Remove default table layout */
 #popup-content table {
-    border-collapse: collapse;
-    width: 100%;
+    width: 100% !important;
+    border: none !important;
+    border-collapse: collapse !important;
+    margin: 0 !important;
 }
 
-#popup-content th,
-#popup-content td {
-    padding: 6px;
-    text-align: left;
-    vertical-align: top;
+/* Hide feature ID and description rows */
+#popup-content table tr:nth-child(1),
+#popup-content table tr:nth-child(3) {
+    display: none !important;
+}
+
+/* Make title row look like a heading */
+#popup-content table tr:nth-child(2) {
+    display: block !important;
+}
+
+#popup-content table tr:nth-child(2) th {
+    display: none !important;
+}
+
+#popup-content table tr:nth-child(2) td {
+    display: block !important;
+    border: none !important;
+    padding: 4px 4px 10px 4px !important;
+
+    font-family: Arial, sans-serif;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    color: #333333 !important;
+}
+
+/* Image row */
+#popup-content table tr:nth-child(4) {
+    display: block !important;
+}
+
+#popup-content table tr:nth-child(4) th {
+    display: none !important;
+}
+
+#popup-content table tr:nth-child(4) td {
+    display: block !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* Image itself */
+#popup-content img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 9px;
+    margin: 0 !important;
 }
 
 /* Close button */
 .ol-popup-closer {
+    top: 14px !important;
+    right: 14px !important;
     color: #555555 !important;
-    text-decoration: none;
-    font-size: 20px;
+    font-size: 20px !important;
+    z-index: 10;
 }
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .ol-popup {
+        width: min(340px, calc(100vw - 32px));
+        padding: 10px !important;
+    }
+
+    #popup-content table tr:nth-child(2) td {
+        font-size: 17px !important;
+    }
+}
+
 
