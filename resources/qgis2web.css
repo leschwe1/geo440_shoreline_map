@@ -448,3 +448,7 @@ td video {
     height: auto;
     border-radius: 8px;
 }
+
+body {
+    background-color: #fcba03 !important;
+}
